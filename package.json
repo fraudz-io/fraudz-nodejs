@@ -1,13 +1,37 @@
 {
   "name": "fraudz",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Official Node.js SDK for Fraudz: detect AI bots, fake leads and click fraud. Score leads, IPs and visits 0-100 with a reason for every point, report outcomes and verify webhooks.",
-  "keywords": ["fraudz", "fraud detection", "fraud prevention", "bot detection", "ai bot detection", "fake leads",
-    "lead validation", "lead scoring", "click fraud", "ad fraud", "disposable email", "email validation",
-    "ip reputation", "vpn detection", "spam prevention", "webhooks", "api client", "sdk", "typescript"],
+  "keywords": [
+    "fraudz",
+    "fraud detection",
+    "fraud prevention",
+    "bot detection",
+    "ai bot detection",
+    "fake leads",
+    "lead validation",
+    "lead scoring",
+    "click fraud",
+    "ad fraud",
+    "disposable email",
+    "email validation",
+    "ip reputation",
+    "vpn detection",
+    "spam prevention",
+    "webhooks",
+    "api client",
+    "sdk",
+    "typescript"
+  ],
   "homepage": "https://fraudz.io/docs/#libraries",
-  "bugs": { "url": "https://github.com/fraudz-io/fraudz-nodejs/issues", "email": "hello@fraudz.io" },
-  "repository": { "type": "git", "url": "git+https://github.com/fraudz-io/fraudz-nodejs.git" },
+  "bugs": {
+    "url": "https://github.com/fraudz-io/fraudz-nodejs/issues",
+    "email": "hello@fraudz.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fraudz-io/fraudz-nodejs.git"
+  },
   "license": "MIT",
   "author": "Fraudz <hello@fraudz.io> (https://fraudz.io)",
   "type": "module",
@@ -16,14 +40,27 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md", "LICENSE", "CHANGELOG.md"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
   "sideEffects": false,
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "tsup",
     "test": "vitest run",

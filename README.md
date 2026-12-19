@@ -145,6 +145,8 @@ Create one client and reuse it. More examples are in [`examples/`](examples).
 
 - API reference: https://fraudz.io/docs/#server-api
 - Other languages: [Python](https://github.com/fraudz-io/fraudz-python) · [PHP](https://github.com/fraudz-io/fraudz-php)
+- AI assistants: [Fraudz MCP server](https://github.com/fraudz-io/fraudz-mcp) (https://fraudz.io/api/mcp)
+- News: [@fraudz_io on X](https://x.com/fraudz_io)
 - Support: hello@fraudz.io · Security reports: security@fraudz.io
 
 ## Development
