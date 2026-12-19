@@ -1,0 +1,38 @@
+# Publish to npm when a version tag (v0.1.0, v0.2.0, ...) is pushed.
+# Uses npm trusted publishing (OpenID Connect): no npm token is stored anywhere, and the package gets
+# a provenance statement linking it to this repository. npm settings for the package "fraudz":
+# trusted publisher = GitHub Actions, organization "fraudz-io", repository "fraudz-nodejs",
+# workflow "release.yml", environment "npm".
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/fraudz
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest   # trusted publishing needs npm 11.5+
+      - name: Tag matches the package version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          [ "v$VERSION" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME doesn't match version $VERSION"; exit 1; }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm publish --access public
